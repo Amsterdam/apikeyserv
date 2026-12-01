@@ -22,7 +22,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
 # Start runtime image.
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 RUN useradd -M -U datapunt
 
