@@ -25,12 +25,16 @@ The easy option:
     cd ..
     docker compose up
 
+Compose exposes the API at `http://localhost:8010`, the example client at
+`http://localhost:8011`, its remote debugger on `8012`, and PostgreSQL on `5410`.
+Container-to-container connections keep using their original internal ports.
+
 For local development, create a virtualenv, only start the database container
 then point to it in the environment and install dependencies:
 
     docker compose up -d database
     export DATABASE_HOST=localhost
-    export DATABASE_PORT=5438
+    export DATABASE_PORT=5410
     cd server
     uv sync
 
@@ -51,7 +55,8 @@ Now generate a signing key:
 
     openssl genpkey -algorithm ED25519 -outform PEM
 
-Visit `http://localhost:8000/admin/` to add this signing key and start
+Visit `http://localhost:8010/admin/` for Compose (or `http://localhost:8000/admin/`
+for the local Django server) to add this signing key and start
 adding API keys. Alternatively, a key can be added by piping the last command's
 output through a management command:
 
@@ -94,7 +99,7 @@ For the Django server:
 
     docker compose up -d database
     export DATABASE_HOST=localhost
-    export DATABASE_PORT=5438
+    export DATABASE_PORT=5410
     cd server
     uv sync
     uv run pytest

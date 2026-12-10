@@ -3,7 +3,7 @@ services:
   web:
     build: server
     ports:
-      - "8001:8000"
+      - "8010:8000"
     environment:
       DATABASE_HOST: "database"
       UWSGI_HTTP_SOCKET: ":8000"
@@ -19,8 +19,8 @@ services:
   client:
     build: client
     ports:
-      - "8002:8000"
-      - "4444:4444"
+      - "8011:8000"
+      - "8012:4444"
     environment:
       APIKEY_ENDPOINT: "http://web:8000/signingkeys"
       APIKEY_MANDATORY: 0
@@ -30,7 +30,7 @@ services:
   database:
     image: postgres:${POSTGRES_VERSION:-17}
     ports:
-      - "5438:5432"
+      - "5410:5432"
     environment:
       POSTGRES_PASSWORD: "insecure"
     volumes:
