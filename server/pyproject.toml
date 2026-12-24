@@ -3,7 +3,7 @@ name = "apikeyserv-server"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "asgiref==3.13.0",
+    "asgiref==3.14.0",
     "cffi==2.1.1",
     "cryptography==51.0.1",
     "Django==5.2.20",
